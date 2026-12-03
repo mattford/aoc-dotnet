@@ -21,16 +21,21 @@ for (var i = 1; i <= 25; i++)
     if (type == null) continue;
     if (Activator.CreateInstance(type) is not SolverInterface solver) continue;
     var inputPath = "Year" + year + "/Day" + i + "/input.txt";
-    if (!File.Exists(inputPath))
+    if (File.Exists(inputPath))
     {
-        DownloadInput(inputPath, year, i, config["token"]);
+        // DownloadInput(inputPath, year, i, config["token"]);
+        var input = File.ReadAllLines("Year" + year + "/Day" + i + "/input.txt");
+        Console.WriteLine(year + "/" + i);
+        var part1 = solver.Part1(input);
+        Console.WriteLine($"Part 1: {part1}");
+        var part2 = solver.Part2(input);
+        Console.WriteLine($"Part 2: {part2}");
     }
-    var input = File.ReadAllLines("Year" + year + "/Day" + i + "/input.txt");
-    Console.WriteLine(year + "/" + i);
-    var part1 = solver.Part1(input);
-    Console.WriteLine($"Part 1: {part1}");
-    var part2 = solver.Part2(input);
-    Console.WriteLine($"Part 2: {part2}");
+    else
+    {
+        Console.WriteLine("Input file not found.");
+    }
+    
 }
 
 void DownloadInput(string inputPath, int year, int day, string? token)
